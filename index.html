@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR YOGA! | Exclusive for You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background: #020617;
+            color: #e2e8f0;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Background Grid Efek */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.9);
+            border: 2px solid #38bdf8;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 85%;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Share Tech Mono', monospace;
+            color: #38bdf8;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        #message-box {
+            min-height: 120px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #cbd5e1;
+            text-align: left;
+        }
+
+        .btn {
+            background: transparent;
+            color: #38bdf8;
+            border: 2px solid #38bdf8;
+            padding: 12px 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .btn:hover {
+            background: #38bdf8;
+            color: #020617;
+            box-shadow: 0 0 20px #38bdf8;
+        }
+
+        /* Efek Confetti Biru */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #38bdf8;
+            z-index: 5;
+        }
+
+        #final-gift {
+            display: none;
+            font-size: 5rem;
+            margin-top: 20px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <h1 id="title">INITIATING...</h1>
+        <div id="message-box"></div>
+        <button id="action-btn" class="btn" onclick="nextStep()">START EXPERIENCE</button>
+        <div id="final-gift">👑</div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="musik.mp3 " type="audio/mpeg">
+    </audio>
+
+    <script>
+        let step = 0;
+        const msgBox = document.getElementById('message-box');
+        const title = document.getElementById('title');
+        const btn = document.getElementById('action-btn');
+        const music = document.getElementById('bgMusic');
+
+        const messages = [
+            "Happy Sweet Seventeen Yogaa! Hari ini bukan cuma soal nambah umur, tapi soal seberapa jauh kamu udah berjuang sampai sekarang. I'm proud of youuuu.",
+            "Semoga di tahun ini, semua rencana besar kamu dieksekusi dengan sempurna yaaa. Tetap jadi orang yang rendah hati tapi punya ambisi setinggi langit😉.",
+            "Jangan pernah ragu sama kemampuan diri kamu sendiri. Dunia butuh lebih banyak orang kaya kamu. Sehat selalu, panjang umur, dan sukses di setiap langkah. Dan jangan pernah lupain aku yaa walaupun kita sekarang berteman, tapi aku anggap kamu teman terbaik aku!!",
+            "Satu hal lagi... karena kamu udah bertahan baca sampai sini, ada sesuatu buat kamu. Siap gaaaa?"
+        ];
+
+        function typeWriter(text, i, cb) {
+            if (i < text.length) {
+                msgBox.innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(text, i + 1, cb), 40);
+            } else if (cb) {
+                cb();
+            }
+        }
+
+        function nextStep() {
+            if (step === 0) {
+                music.play();
+                title.innerText = "HII, READ THIS";
+                btn.innerText = "Lanjut";
+            }
+
+            if (step < messages.length) {
+                msgBox.innerHTML = "";
+                btn.style.display = "none";
+                typeWriter(messages[step], 0, () => {
+                    btn.style.display = "inline-block";
+                    if (step === messages.length - 1) {
+                        btn.innerText = "LIHAT SURPRISE AKHIR";
+                    }
+                });
+                step++;
+                spawnConfetti(); // Surprise kecil setiap klik
+            } else {
+                showFinalSurprise();
+            }
+        }
+
+        function spawnConfetti() {
+            for(let i=0; i<20; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.backgroundColor = ['#38bdf8', '#1e40af', '#ffffff'][Math.floor(Math.random()*3)];
+                document.body.appendChild(conf);
+                
+                const anim = conf.animate([
+                    { transform: `translateY(0) rotate(0)` },
+                    { transform: `translateY(100vh) rotate(720deg)` }
+                ], { duration: 2000 + Math.random() * 3000 });
+                
+                anim.onfinish = () => conf.remove();
+            }
+        }
+
+        function showFinalSurprise() {
+            msgBox.innerHTML = "<h2 style='color:#38bdf8'>YOU ARE THE KING OF THE DAY!</h2><p>Semoga tahun ini jadi milik kamu sepenuhnya. Cheers to another year of greatness! YEYYYYY [BY : NAYRAAA]</p>";
+            document.getElementById('final-gift').style.display = "block";
+            btn.style.display = "none";
+            setInterval(spawnConfetti, 500); // Surprise besar tanpa henti
+        }
+    </script>
+</body>
+</html>
